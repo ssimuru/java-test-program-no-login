@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.sftp.mapper.ServerInfoMapper">
+
+    <resultMap id="serverInfoResultMap" type="ServerInfo">
+        <id property="id" column="id"/>
+        <result property="serverName"  column="server_name"/>
+        <result property="host"        column="host"/>
+        <result property="port"        column="port"/>
+        <result property="username"    column="username"/>
+        <result property="password"    column="password"/>
+        <result property="remotePath"  column="remote_path"/>
+        <result property="description" column="description"/>
+        <result property="createdAt"   column="created_at"/>
+        <result property="updatedAt"   column="updated_at"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="serverInfoResultMap">
+        SELECT id, server_name, host, port, username, password,
+               remote_path, description, created_at, updated_at
+        FROM server_info
+        ORDER BY server_name
+    </select>
+
+    <select id="findByIds" resultMap="serverInfoResultMap">
+        SELECT id, server_name, host, port, username, password,
+               remote_path, description, created_at, updated_at
+        FROM server_info
+        WHERE id IN
+        <foreach item="id" collection="list" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <select id="findById" resultMap="serverInfoResultMap">
+        SELECT id, server_name, host, port, username, password,
+               remote_path, description, created_at, updated_at
+        FROM server_info
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO server_info
+            (server_name, host, port, username, password, remote_path, description, created_at, updated_at)
+        VALUES
+            (#{serverName}, #{host}, #{port}, #{username}, #{password}, #{remotePath}, #{description}, NOW(), NOW())
+    </insert>
+
+    <update id="update">
+        UPDATE server_info
+        SET server_name = #{serverName},
+            host        = #{host},
+            port        = #{port},
+            username    = #{username},
+            password    = #{password},
+            remote_path = #{remotePath},
+            description = #{description},
+            updated_at  = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM server_info WHERE id = #{id}
+    </delete>
+
+</mapper>

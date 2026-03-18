@@ -1,0 +1,89 @@
+- 파일을 업로드하고 특정 서버에 sftp를 사용해서 파일을 업로드 할 수 있는 기능
+- 파일 업로드할 때는 부가 정보를 함께 등록함. 
+  : 사용 모델, 검증 날짜, 검증 결과, 특이사항
+- 업로드한 파일을 조회하는 화면에서는 파일명과 부가 정보가 함께 조회되고 우측에 업로드 버튼이 있음. 
+- 업로드 버튼을 누르면 업로드할 서버를 선택하는 화면이 나옴. 서버는 여러개를 선택할 수 있고 하단의 전송 버튼을 누르면 선택한 서버들 동시에 파일을 업로드 함. 
+- 서버 등록 화면이 있어서 업로드할 서버 관련 정보를 등록/수정/삭제할 수 있음. 
+
+프로그램 구성
+d:/java-test-program/
+├── backend/
+│   ├── build.gradle
+│   ├── settings.gradle
+│   └── src/main/
+│       ├── java/com/example/sftp/
+│       │   ├── SftpManagerApplication.java
+│       │   ├── controller/
+│       │   │   ├── FileController.java
+│       │   │   └── ServerController.java
+│       │   ├── service/
+│       │   │   ├── FileService.java
+│       │   │   ├── ServerService.java
+│       │   │   └── SftpService.java
+│       │   ├── domain/
+│       │   │   ├── FileInfo.java
+│       │   │   └── ServerInfo.java
+│       │   ├── mapper/
+│       │   │   ├── FileInfoMapper.java
+│       │   │   └── ServerInfoMapper.java
+│       │   └── dto/
+│       │       ├── FileUploadRequest.java
+│       │       ├── SftpTransferRequest.java
+│       │       └── TransferResult.java
+│       └── resources/
+│           ├── application.yml
+│           ├── schema.sql
+│           └── mapper/
+│               ├── FileInfoMapper.xml
+│               └── ServerInfoMapper.xml
+│
+└── frontend/
+    ├── package.json
+    ├── vite.config.js
+    ├── index.html
+    └── src/
+        ├── main.js
+        ├── App.vue
+        ├── router/index.js
+        ├── api/
+        │   ├── fileApi.js
+        │   └── serverApi.js
+        ├── views/
+        │   ├── FileListView.vue
+        │   ├── FileUploadView.vue
+        │   └── ServerManageView.vue
+        └── components/
+            └── ServerSelectModal.vue
+
+
+
+1. Backend 실행
+cd d:/java-test-program/backend
+./gradlew bootRun
+Windows cmd/PowerShell이면 gradlew.bat bootRun 또는 gradlew bootRun
+
+Gradle Wrapper가 없으면 먼저 생성:
+
+
+gradle wrapper
+2. Frontend 실행
+새 터미널을 열고:
+
+
+cd d:/java-test-program/frontend
+npm install
+npm run dev
+3. 접속
+주소	설명
+http://localhost:5173	웹 화면
+http://localhost:8080/h2-console	H2 DB 콘솔
+H2 콘솔 접속 설정:
+
+JDBC URL: jdbc:h2:file:./data/sftp_manager
+User Name: sa
+Password: (비워두기)
+사전 조건 확인
+
+java -version   # Java 17 이상 필요
+node -v         # Node.js 18 이상 권장
+npm -v

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.sftp.mapper.FileInfoMapper">
+
+    <resultMap id="fileInfoResultMap" type="FileInfo">
+        <id property="id" column="id"/>
+        <result property="originalFileName" column="original_file_name"/>
+        <result property="storedFileName"   column="stored_file_name"/>
+        <result property="storedPath"       column="stored_path"/>
+        <result property="fileSize"         column="file_size"/>
+        <result property="usedModel"        column="used_model"/>
+        <result property="validationDate"   column="validation_date"/>
+        <result property="validationResult" column="validation_result"/>
+        <result property="remarks"          column="remarks"/>
+        <result property="createdAt"        column="created_at"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="fileInfoResultMap">
+        SELECT id, original_file_name, stored_file_name, stored_path,
+               file_size, used_model, validation_date, validation_result,
+               remarks, created_at
+        FROM file_info
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="findById" resultMap="fileInfoResultMap">
+        SELECT id, original_file_name, stored_file_name, stored_path,
+               file_size, used_model, validation_date, validation_result,
+               remarks, created_at
+        FROM file_info
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO file_info
+            (original_file_name, stored_file_name, stored_path, file_size,
+             used_model, validation_date, validation_result, remarks, created_at)
+        VALUES
+            (#{originalFileName}, #{storedFileName}, #{storedPath}, #{fileSize},
+             #{usedModel}, #{validationDate}, #{validationResult}, #{remarks}, NOW())
+    </insert>
+
+    <delete id="delete">
+        DELETE FROM file_info WHERE id = #{id}
+    </delete>
+
+</mapper>
